@@ -4,8 +4,6 @@
 public class Aufgabe2 {
 
     public static void main(String[] args) {
-
-        // TODO: Implementieren Sie hier Ihre Lösung für die Angabe
         String text = "Eine nennenswerte und geeignete Sprache.";
         String text2 = "Anzahl der Zeichen ist nicht genug!";
 

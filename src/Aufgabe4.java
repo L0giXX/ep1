@@ -23,11 +23,15 @@ public class Aufgabe4 {
             myDrawObj.setColor(Palette.GREEN);
             myDrawObj.drawLine(i * (pixelWidth / 2.0 / numLinesQuadrant), pixelHeight / 2.0, pixelWidth / 2.0, pixelHeight / 2.0 - ((i + 1) * (pixelHeight / 2.0 / numLinesQuadrant)));
 
-            //TODO: Implement ORANGE quadrant (bottom left) here
+            myDrawObj.setColor(Palette.ORANGE);
+            myDrawObj.drawLine(i * (pixelWidth / 2.0 / numLinesQuadrant), pixelHeight / 2.0, pixelWidth / 2.0, pixelHeight / 2.0 - ((-i - 1) * (pixelHeight / 2.0 / numLinesQuadrant)));
 
-            //TODO: Implement the CYAN quadrant (top right) here
+            // startX auf positive x Achse verschieben, y Achse korrigieren: y0=5, y1=4,...
+            myDrawObj.setColor(Palette.CYAN);
+            myDrawObj.drawLine((i + numLinesQuadrant + 1) * (pixelWidth / 2.0 / numLinesQuadrant), pixelHeight / 2.0, pixelWidth / 2.0, pixelHeight / 2.0 - ((numLinesQuadrant - i) * (pixelHeight / 2.0 / numLinesQuadrant)));
 
-            //TODO: Implement the MAGENTA quadrant (bottom right) here
+            myDrawObj.setColor(Palette.MAGENTA);
+            myDrawObj.drawLine((i + numLinesQuadrant + 1) * (pixelWidth / 2.0 / numLinesQuadrant), pixelHeight / 2.0, pixelWidth / 2.0, pixelHeight / 2.0 - ((-numLinesQuadrant + i) * (pixelHeight / 2.0 / numLinesQuadrant)));
         }
 
         myDrawObj.setLineWidth(2);

@@ -4,8 +4,6 @@
 public class Aufgabe1 {
 
     public static void main(String[] args) {
-
-        // TODO: Implementieren Sie hier Ihre Lösung für die Angabe
         // a
         int count = 0;
         for (int i = 17; i < 340; i++) {
@@ -32,7 +30,7 @@ public class Aufgabe1 {
             }
         }
         System.out.println();
-        
+
         // d
         String input = "Drei durstige Dromedare durchqueren die Wüste der dutzenden dunklen Dünen!";
         count = 0;
