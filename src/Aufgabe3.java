@@ -25,10 +25,8 @@ public class Aufgabe3 {
             numNests += tempNests;
             numBears += tempBears;
 
-            System.out.print("Iteration: " + i + " | numNests: ");
-            System.out.format("%.2f", numNests);
-            System.out.print(" | numBears: ");
-            System.out.format("%.2f%n", numBears);
+            System.out.format("Iteration: %d | numNests: %.2f | numBears: %.2f%n", i, numNests, numBears);
+
             for (int j = 0; j < Math.round(numNests * 2); j++) {
                 System.out.print("#");
             }
