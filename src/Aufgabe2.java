@@ -5,7 +5,7 @@ public class Aufgabe2 {
 
     public static void main(String[] args) {
         String text = "Eine nennenswerte und geeignete Sprache.";
-        String text2 = "Anzahl der Zeichen ist nicht genug!";
+        // text = "Anzahl der Zeichen ist nicht genug!";
 
         // a
         int count = 0;
@@ -16,16 +16,9 @@ public class Aufgabe2 {
             count++;
         }
         System.out.println();
-        count = 0;
-        while (count < text2.length()) {
-            if ((count + 1) % 3 == 0 && text2.charAt(count) != 'e') {
-                System.out.print(text2.charAt(count));
-            }
-            count++;
-        }
-        count = 0;
-        System.out.println();
+
         // b
+        count = 0;
         while (count < text.length()) {
             System.out.print(text.charAt(count));
             if ((text.charAt(count) >= 'n' && text.charAt(count) <= 'z') || (text.charAt(count) >= 'N' && text.charAt(count) <= 'Z')) {
@@ -34,16 +27,6 @@ public class Aufgabe2 {
             count++;
         }
 
-        count = 0;
-        System.out.println();
-        // b
-        while (count < text2.length()) {
-            System.out.print(text2.charAt(count));
-            if ((text2.charAt(count) >= 'n' && text2.charAt(count) <= 'z') || (text2.charAt(count) >= 'N' && text2.charAt(count) <= 'Z')) {
-                System.out.print(text2.charAt(count));
-            }
-            count++;
-        }
         System.out.println();
         // c
         count = 13;

@@ -14,6 +14,11 @@ public class Aufgabe4 {
         CodeDraw myDrawObj = new CodeDraw(pixelWidth, pixelHeight);
 
         int numLinesQuadrant = 5;
+        // numLinesQuadrant = 2;
+        // numLinesQuadrant = 11;
+        // numLinesQuadrant = 21;
+        // numLinesQuadrant = 50;
+        // numLinesQuadrant = 100;
 
         myDrawObj.setCanvasPositionX(600);
         myDrawObj.setCanvasPositionX(100);

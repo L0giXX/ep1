@@ -8,9 +8,9 @@ import codedraw.Palette;
 public class Aufgabe3 {
 
     public static void main(String[] args) {
-        double numNests = 50.0;
-        double numBears = 10.0;
-        double maxCap = 100.0;
+        double numNests = 50;
+        double numBears = 10;
+        double maxCap = 100;
         double r = 0.8;
         double k = 0.045;
         double b = 0.17;
