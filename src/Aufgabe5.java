@@ -8,33 +8,38 @@ import codedraw.Palette;
 public class Aufgabe5 {
 
     public static void main(String[] args) {
-        double n = 15;
-        int pixelWidth = 300;
-        int pixelHeight = 300;
-        CodeDraw cd = new CodeDraw(pixelWidth, pixelHeight);
-        double height = pixelHeight / n;
-        double width = pixelWidth / n;
+        int n = 5;
 
-        // Rote Quadrate
-        for (int i = 0; i < n; i++) {
-            cd.setColor(Palette.RED);
-            cd.setLineWidth(4);
-            cd.drawRectangle(i * width, i * height, width, height);
-        }
+        if (n < 5 || n > 19 || n % 2 == 0) {
+            System.out.println("Error: n=" + n + " => n muss ungerade und zwischen 5 und 19 sein!");
+        } else {
+            int pixelWidth = 300;
+            int pixelHeight = 300;
+            CodeDraw cd = new CodeDraw(pixelWidth, pixelHeight);
+            double height = (double) pixelHeight / n;
+            double width = (double) pixelWidth / n;
 
-        // Blaue Quadrate links
-        for (int i = 1; i < n; i++) {
-            cd.setColor(Palette.BLUE);
-            cd.setLineWidth(2);
-            cd.drawRectangle(0, i * height, width, height);
-        }
+            // Rote Quadrate
+            for (int i = 0; i < n; i++) {
+                cd.setColor(Palette.RED);
+                cd.setLineWidth(4);
+                cd.drawRectangle(i * width, i * height, width, height);
+            }
 
-        // Blaue Quadrate rechts
-        for (int i = 0; i < n - 1; i++) {
-            cd.setColor(Palette.BLUE);
-            cd.setLineWidth(2);
-            cd.drawRectangle(pixelWidth - width, i * height, width, height);
+            // Blaue Quadrate links
+            for (int i = 1; i < n; i++) {
+                cd.setColor(Palette.BLUE);
+                cd.setLineWidth(2);
+                cd.drawRectangle(0, i * height, width, height);
+            }
+
+            // Blaue Quadrate rechts
+            for (int i = 0; i < n - 1; i++) {
+                cd.setColor(Palette.BLUE);
+                cd.setLineWidth(2);
+                cd.drawRectangle(pixelWidth - width, i * height, width, height);
+            }
+            cd.show();
         }
-        cd.show();
     }
 }

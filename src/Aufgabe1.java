@@ -15,7 +15,7 @@ public class Aufgabe1 {
 
         // b
         for (int i = 63; i <= 119; i++) {
-            if (i % 7 == 0 & i % 8 != 0) {
+            if (i % 7 == 0 && i % 8 != 0) {
                 System.out.print("#" + i);
             }
         }

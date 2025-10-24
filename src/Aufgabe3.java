@@ -27,11 +27,20 @@ public class Aufgabe3 {
 
             System.out.format("Iteration: %d | numNests: %.2f | numBears: %.2f%n", i, numNests, numBears);
 
-            for (int j = 0; j < Math.round(numNests * 2); j++) {
+            int maxNests = (int) Math.round(numNests * 2);
+            if (maxNests > 100) {
+                maxNests = 100;
+            }
+            for (int j = 0; j < maxNests; j++) {
                 System.out.print("#");
             }
             System.out.println();
-            for (int j = 0; j < Math.round(numBears * 4); j++) {
+
+            int maxBears = (int) Math.round(numBears * 4);
+            if (maxBears > 100) {
+                maxBears = 100;
+            }
+            for (int j = 0; j < maxBears; j++) {
                 System.out.print("B");
             }
             System.out.println();

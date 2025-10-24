@@ -10,7 +10,7 @@ public class Aufgabe2 {
         // a
         int count = 0;
         while (count < text.length()) {
-            if ((count + 1) % 3 == 0 & text.charAt(count) != 'e') {
+            if ((count + 1) % 3 == 0 && text.charAt(count) != 'e') {
                 System.out.print(text.charAt(count));
             }
             count++;
@@ -26,8 +26,8 @@ public class Aufgabe2 {
             }
             count++;
         }
-
         System.out.println();
+        
         // c
         count = 13;
         while (count < 130) {
