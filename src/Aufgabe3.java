@@ -4,37 +4,43 @@
 public class Aufgabe3 {
 
     private static boolean isHappyNumber(int number) {
-        boolean result = false;
-        int ziffer = 0;
-        int sum = 0;
-        while (true) {
-            if (number == 0) {
-                if (sum == 1) {
-                    result = true;
-                    break;
-                }
-                if (sum == 4) {
-                    result = false;
-                    break;
-                } else {
-                    sum = 0;
-                }
-            }
-
-            ziffer = number % 10;
-            sum += ziffer * ziffer;
-            number /= 10;
+        if (number <= 0) {
+            return false;
         }
-        return result;
+        while (number != 1 && number != 4) {
+            int sum = 0;
+            while (number > 0) {
+                int digit = number % 10;
+                sum += digit * digit;
+                number /= 10;
+            }
+            number = sum;
+        }
+        return number == 1;
     }
 
     private static int countHappyNumbers(int start, int end) {
-        //TODO: Implementieren Sie hier Ihre Lösung für die Angabe
-        return -1; //Zeile kann geändert oder entfernt werden.
+        int count = 0;
+        if (start <= 0 || end <= 0) {
+            return count;
+        }
+        for (int i = start; i <= end; i++) {
+            if (isHappyNumber(i)) {
+                count++;
+            }
+        }
+        return count;
     }
 
     private static void printHappyNumbers(int start, int end) {
-        //TODO: Implementieren Sie hier Ihre Lösung für die Angabe
+        for (int i = start; i <= end; i++) {
+            if (isHappyNumber(i)) {
+                System.out.print(i);
+                if (i < end) {
+                    System.out.print(", ");
+                }
+            }
+        }
     }
 
     public static void main(String[] args) {
@@ -58,7 +64,14 @@ public class Aufgabe3 {
         assert (countHappyNumbers(50, 250) == 28);
         assert (countHappyNumbers(250, 10000) == 1403);
         //**********************************************************************
+        System.out.println("20 --> " + isHappyNumber(20));
+        assert (!isHappyNumber(-1));
+        assert (countHappyNumbers(-1, 5) == 0);
+        assert (countHappyNumbers(10, -20) == 0);
+        assert (countHappyNumbers(0, 5) == 0);
+        printHappyNumbers(1, 100);
+        System.out.println();
+        printHappyNumbers(50, 250);
 
-        //TODO: Testen Sie hier alle Methoden mit verschiedenen Inputs!
     }
 }
