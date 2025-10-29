@@ -10,8 +10,7 @@ import java.util.Scanner;
     Aufgabe 5) Kreativaufgabe
 */
 public class Aufgabe5 {
-    private static void drawChessboard(CodeDraw cd, String startingField) {
-        int size = 50;
+    private static void drawChessboard(CodeDraw cd, String startingField, int size) {
         for (int i = 1; i <= 8; i++) {
             for (int j = 1; j <= 8; j++) {
                 if ((i + j) % 2 == 0) {
@@ -33,12 +32,12 @@ public class Aufgabe5 {
         }
     }
 
-    private static void labelling(CodeDraw cd) {
+    private static void labelling(CodeDraw cd, int size) {
         TextFormat tf = cd.getTextFormat();
         tf.setTextOrigin(TextOrigin.CENTER);
         cd.setTextFormat(tf);
-        int size = 50;
         cd.setColor(Palette.BLACK);
+
         // top
         for (int i = 1; i <= 8; i++) {
             int decimal = i + 96;
@@ -61,9 +60,8 @@ public class Aufgabe5 {
         }
     }
 
-    private static void drawPieces(CodeDraw cd, String startingField) {
+    private static void drawPieces(CodeDraw cd, String startingField, int size) {
         // https://en.wikipedia.org/wiki/Chess_symbols_in_Unicode
-        int size = 50;
         int whiteMainRow, whitePawnRow, blackMainRow, blackPawnRow;
 
         TextFormat tf = cd.getTextFormat();
@@ -123,8 +121,8 @@ public class Aufgabe5 {
 
     public static void main(String[] args) {
         int canvasSize = 500;
-        int chessboardSize = canvasSize - 100;
-        int size = chessboardSize / 8;
+        int chessboardSize = canvasSize - 100; // 400
+        int size = chessboardSize / 8; // 50
         String input;
         CodeDraw cd = new CodeDraw(canvasSize, canvasSize);
 
@@ -140,9 +138,9 @@ public class Aufgabe5 {
         cd.setColor(Palette.BLACK);
         cd.setLineWidth(4);
         cd.drawRectangle(size, size, chessboardSize, chessboardSize);
-        drawChessboard(cd, input);
-        labelling(cd);
-        drawPieces(cd, input);
+        drawChessboard(cd, input, size);
+        labelling(cd, size);
+        drawPieces(cd, input, size);
 
         cd.show();
     }
