@@ -10,9 +10,10 @@ public class Aufgabe4 {
         boolean hasDigit = false;
         boolean hasUpperCase = false;
         boolean hasLowerCase = false;
-        if (password.length() < 12 || password == null) {
+        if (password == null || password.length() < 12) {
             return false;
         }
+
         for (int i = 0; i < password.length(); i++) {
             if (!Character.isLetterOrDigit(password.charAt(i))) {
                 return false;
@@ -31,14 +32,12 @@ public class Aufgabe4 {
     }
 
     private static double calculateEntropy(String password) {
-        if (password == null) {
-            return 0;
-        }
         int L = password.length();
         int N = 0;
         boolean hasUpperCase = false;
         boolean hasLowerCase = false;
         boolean hasDigit = false;
+        // Keine Passwort Null Abfrage da bei Lösung davon ausgegangen, dass immer das Ergebnis der Berechnung zurückgeliefert wird.
         for (int i = 0; i < L; i++) {
             if (Character.isDigit(password.charAt(i))) {
                 hasDigit = true;
@@ -50,21 +49,18 @@ public class Aufgabe4 {
                 hasLowerCase = true;
             }
         }
-        if (hasDigit && !hasUpperCase && !hasLowerCase) {
-            N = 10;
-        }
-        if ((!hasDigit && hasUpperCase && !hasLowerCase) || (!hasDigit && !hasUpperCase && hasLowerCase)) {
-            N = 26;
-        }
-        if ((hasDigit && hasUpperCase) || (hasDigit && hasLowerCase)) {
-            N = 36;
-        }
-        if ((!hasDigit && hasUpperCase && hasLowerCase)) {
-            N = 52;
-        }
         if (hasDigit && hasUpperCase && hasLowerCase) {
             N = 62;
+        } else if (!hasDigit && hasUpperCase && hasLowerCase) {
+            N = 52;
+        } else if (hasDigit && (hasUpperCase || hasLowerCase)) {
+            N = 36;
+        } else if (hasUpperCase || hasLowerCase) {
+            N = 26;
+        } else if (hasDigit) {
+            N = 10;
         }
+
 
         return L * (Math.log10(N) / Math.log10(2));
     }
@@ -90,7 +86,7 @@ public class Aufgabe4 {
         } else {
             security = "very strong";
         }
-        System.out.println("Entrophy of your password: " + entropy + " -> The password is: " + security);
+        System.out.println("Entropy of your password: " + entropy + " -> The password is: " + security);
 
         assert (isValidPassword("") == false);
         assert (isValidPassword("BuchstabenAberKeineZiffer") == false);

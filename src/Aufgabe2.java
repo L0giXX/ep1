@@ -37,17 +37,14 @@ public class Aufgabe2 {
     }
 
     private static boolean isCharOnceInString(String text, char character) {
-        boolean result = false;
+        int count = 0;
         for (int i = 0; i < text.length(); i++) {
             if (text.charAt(i) == character) {
-                if (result) {
-                    return false;
-                } else {
-                    result = true;
-                }
+                count++;
+                if (count > 1) return false;
             }
         }
-        return result;
+        return count == 1;
     }
 
     private static String removeLettersInString(String text) {
@@ -92,7 +89,8 @@ public class Aufgabe2 {
         printNumbersInInterval(0, 5);
         System.out.println();
         printNumbersInInterval(5, 0);
-
+        System.out.println();
+        printNumbersInInterval(5, 5);
 
     }
 }

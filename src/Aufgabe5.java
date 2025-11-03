@@ -13,21 +13,20 @@ public class Aufgabe5 {
     private static void drawChessboard(CodeDraw cd, String startingField, int size) {
         for (int i = 1; i <= 8; i++) {
             for (int j = 1; j <= 8; j++) {
-                if ((i + j) % 2 == 0) {
-                    if (startingField.equals("w")) {
+                if (startingField.equals("w")) {
+                    if ((i + j) % 2 == 0) {
                         cd.setColor(Palette.CORNSILK);
                     } else {
                         cd.setColor(Palette.SANDY_BROWN);
                     }
-                    cd.fillSquare(size * i, size * j, size);
-                } else if ((i + j) % 2 != 0) {
-                    if (startingField.equals("w")) {
+                } else {
+                    if ((i + j) % 2 == 0) {
                         cd.setColor(Palette.SANDY_BROWN);
                     } else {
                         cd.setColor(Palette.CORNSILK);
                     }
-                    cd.fillSquare(size * i, size * j, size);
                 }
+                cd.fillSquare(size * i, size * j, size);
             }
         }
     }
@@ -38,9 +37,10 @@ public class Aufgabe5 {
         cd.setTextFormat(tf);
         cd.setColor(Palette.BLACK);
 
+        // https://www.ascii-code.com/
         // top
         for (int i = 1; i <= 8; i++) {
-            int decimal = i + 96;
+            int decimal = i + 96; // a=97, ...
             char ascii = (char) decimal;
             cd.drawText(size * i + size / 2.0, 25, String.valueOf(ascii));
         }
@@ -127,7 +127,7 @@ public class Aufgabe5 {
         CodeDraw cd = new CodeDraw(canvasSize, canvasSize);
 
         Scanner sc = new Scanner(System.in);
-        System.out.print("Ist deine Königin auf weiß [w] oder schwarz[s]: ");
+        System.out.print("Ist deine Königin auf weiß [w] oder schwarz [s]: ");
         input = sc.next();
 
         while (!input.equals("w") && !input.equals("s")) {

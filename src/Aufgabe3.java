@@ -33,12 +33,14 @@ public class Aufgabe3 {
     }
 
     private static void printHappyNumbers(int start, int end) {
+        boolean first = true;
         for (int i = start; i <= end; i++) {
             if (isHappyNumber(i)) {
-                System.out.print(i);
-                if (i < end) {
-                    System.out.print(", ");
+                if (!first) {
+                    System.out.print(" ");
                 }
+                System.out.print(i);
+                first = false;
             }
         }
     }
