@@ -7,8 +7,27 @@ import java.util.Arrays;
 public class Aufgabe5 {
 
     private static int[][] generateReformattedArray(int[][] inputArray) {
-        // TODO: Implementieren Sie hier Ihre Lösung für die Methode
-        return null; //Zeile kann geändert oder entfernt werden.
+        int sum = 0;
+        for (int i = 0; i < inputArray.length; i++) {
+            sum += inputArray[i].length;
+        }
+        int rows = (int) Math.ceil((double) sum / (double) inputArray.length);
+        System.out.println(rows);
+        int[][] arr = new int[rows][inputArray.length];
+
+        int rowCounter = 0;
+        int colCounter = 0;
+        for (int i = 0; i < inputArray.length; i++) {
+            for (int j = 0; j < inputArray[i].length; j++) {
+                if (colCounter == inputArray.length) {
+                    rowCounter++;
+                    colCounter = 0;
+                }
+                arr[rowCounter][colCounter] = inputArray[i][j];
+                colCounter++;
+            }
+        }
+        return arr;
     }
 
     //Vorgegebene Methode - BITTE NICHT VERÄNDERN!

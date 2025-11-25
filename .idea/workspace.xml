@@ -6,10 +6,8 @@
   <component name="ChangeListManager">
     <list default="true" id="b3778b02-d6b7-4721-92cf-059694c51082" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Aufgabenblatt4/Aufgabe3.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Aufgabenblatt4/Aufgabe3.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/Aufgabenblatt4/Aufgabe4.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Aufgabenblatt4/Aufgabe4.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Aufgabe3.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Aufgabe3.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/Aufgabe4.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Aufgabe4.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Aufgabenblatt4/Aufgabe5.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Aufgabenblatt4/Aufgabe5.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Aufgabe5.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Aufgabe5.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -76,7 +74,7 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager" selected="Application.Aufgabe4">
+  <component name="RunManager" selected="Application.Aufgabe5">
     <configuration default="true" type="JetRunConfigurationType">
       <module name="ep1-aufgabenblatt-4" />
       <method v="2">
@@ -113,7 +111,7 @@
       <option name="presentableId" value="Default" />
       <updated>1699639043336</updated>
       <workItem from="1764064231535" duration="95000" />
-      <workItem from="1764064358267" duration="2015000" />
+      <workItem from="1764064358267" duration="3602000" />
     </task>
     <servers />
   </component>
