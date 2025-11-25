@@ -7,8 +7,29 @@ import java.util.Arrays;
 public class Aufgabe4 {
 
     private static int[][] generateExtendedArray(int[] inputArray) {
-        // TODO: Implementieren Sie hier Ihre Lösung für die Methode
-        return null; //Zeile kann geändert oder entfernt werden.
+        int rows = inputArray[0];
+        int col1 = inputArray[1];
+        int col2 = inputArray[2];
+
+        int[][] arr = new int[rows][];
+        for (int i = 0; i < rows; i++) {
+            if (i % 2 == 0) {
+                arr[i] = new int[col1];
+            }
+            else {
+                arr[i] = new int[col2];
+            }
+        }
+        int count = 1;
+        int maxCols = Math.max(col1,col2);
+        for (int i = 0; i < maxCols; i++) {
+            for (int j = 0; j < rows; j++) {
+                if (i < arr[j].length) {
+                    arr[j][i] = count++;
+                }
+            }
+        }
+        return arr;
     }
 
     //Vorgegebene Methode - BITTE NICHT VERÄNDERN!

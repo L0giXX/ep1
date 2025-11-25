@@ -12,8 +12,7 @@ public class Aufgabe3 {
         for (int i = 0; i < n; i++) {
             if (i % 2 == 0) {
                 for (int j = 0; j < n; j++) {
-                    arr[i][j] = count;
-                    count++;
+                    arr[i][j] = count++;
                 }
             }
             else {
@@ -22,7 +21,6 @@ public class Aufgabe3 {
                     count++;
                 }
             }
-
         }
         return arr;
     }
