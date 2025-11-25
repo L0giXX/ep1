@@ -58,9 +58,9 @@ public class Aufgabe1 {
     //**** Notizen und Fragebeantwortungen bitte hier unterhalb durchführen! ***
     //**************************************************************************
     //Antwort zu Punkt a:
-    // Die Länge des Array ist 15, somit gibt es 15 Indezes, die Schleife beginnt aber bei -1 und hört bei 14 auf,
-    // durch die Anpassung bei [i+1] gehen wir dann die Indezes 0-15 durch, wir haben aber nur 0-14 ->Exception.
-    // Den Fehler kann man beheben indem man die Schleife bei i=0 starten lässt und den Index i ausgibt.
+    // Die Länge des Arrays ist 15, somit gibt es 15 Indexes, die Schleife beginnt aber bei -1 und hört bei 14 auf,
+    // durch die Anpassung bei [i+1] gehen wir dann die Indexes 0-15 durch, wir haben aber nur 0-14 -> Exception.
+    // Den Fehler kann man beheben, indem man die Schleife bei i=0 starten lässt und den Index i ausgibt.
     //Antwort zu Punkt b:
     // Das Array wird bei der Methode fillArray als Referenz übergeben, das bedeutet, dass direkt das übergebene Array
     // verändert wird. Die Änderungen sind somit auch außerhalb der Methode sichtbar.
@@ -72,5 +72,11 @@ public class Aufgabe1 {
     // workArray ist nur eine lokale Referenzvariable der Methode.
     // Durch die Zuweisung workArray = helpArray wird lediglich die lokale Referenz geändert.
     // Das ursprüngliche filledArray im main bleibt unverändert und zeigt weiterhin auf das alte Array.
+    // 1. int
+    // 2. Die Länge eines Arrays ist fix, kann somit nicht mehr geändert werden
+    // man kann aber ein neues Array mit der gewünschten Länge erstellen und die Werte hineinkopieren
+    // 3. System.arraycopy(original, 0, kopie, 0, original.length);
+    // 4. == vergleicht nur die Referenzen, aber nicht den Inhalt -> Arrays.equals() verwenden
+
 
 }
