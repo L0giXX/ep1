@@ -7,7 +7,51 @@ import java.util.Arrays;
 public class Aufgabe1 {
 
     private static void changeRows(int[][] workArray) {
-        // TODO: Implementieren Sie hier Ihre Lösung für die Methode
+        int len0 = workArray[0].length;
+        int len1 = workArray[1].length;
+        int len2 = workArray[2].length;
+
+        if (len0 == len1 && len1 == len2) {
+            return;
+        }
+
+        int minIndex = 0;
+        int minLen = len0;
+
+        if (len1 < minLen && len1 <= len2) {
+            minIndex = 1;
+            minLen = len1;
+        }
+
+        if (len2 < minLen) {
+            minIndex = 2;
+            minLen = len2;
+        }
+
+        int maxIndex = 0;
+        int maxLen = len0;
+
+        if (len1 > maxLen && len1 >= len2) {
+            maxIndex = 1;
+            maxLen = len1;
+        }
+
+        if (len2 > maxLen) {
+            maxIndex = 2;
+            maxLen = len2;
+        }
+
+        int[] shortest = workArray[minIndex];
+        int[] longest = workArray[maxIndex];
+
+        int[] middle = new int[shortest.length + longest.length];
+        System.arraycopy(shortest, 0, middle, 0, shortest.length);
+        System.arraycopy(longest, 0, middle, shortest.length, longest.length);
+
+        workArray[0] = shortest;
+        workArray[1] = middle;
+        workArray[2] = longest;
+
     }
 
     //Vorgegebene Methode - BITTE NICHT VERÄNDERN!
