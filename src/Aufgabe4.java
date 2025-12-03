@@ -10,6 +10,7 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
 
 public class Aufgabe4 {
 
@@ -43,8 +44,53 @@ public class Aufgabe4 {
     }
 
     private static int[][] blackenSimilarRegions(int[][] imgArray, int rowStart, int rowEnd, int colStart, int colEnd, double threshold) {
-        // TODO: Implementieren Sie hier Ihre Lösung für die Methode
-        return null; //Zeile kann geändert oder entfernt werden.
+        int templateH = rowEnd - rowStart + 1;
+        int templateW = colEnd - colStart + 1;
+        int rows = imgArray.length;
+        int cols = imgArray[0].length;
+        int rowCounter = 0;
+        int colCounter = 0;
+        double sum;
+
+        int[][] arr = new int[rows][cols];
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
+                arr[row][col] = imgArray[row][col];
+            }
+        }
+
+        int[][] template = new int[templateH][templateW];
+        for (int i = 0; i < templateH; i++) {
+            for (int j = 0; j < templateW; j++) {
+                template[i][j] = imgArray[rowStart + i][colStart + j];
+            }
+        }
+
+        while (rowCounter + templateH <= rows) {
+            while (colCounter + templateW <= cols) {
+                sum = 0;
+
+                for (int i = 0; i < templateH; i++) {
+                    for (int j = 0; j < templateW; j++) {
+                        sum += Math.pow(imgArray[rowCounter + i][colCounter + j] - template[i][j], 2);
+                    }
+                }
+
+                if (sum < threshold) {
+                    for (int i = 0; i < templateH; i++) {
+                        for (int j = 0; j < templateW; j++) {
+                            arr[rowCounter + i][colCounter + j] = 0;
+                        }
+                    }
+                }
+
+                colCounter++;
+            }
+            rowCounter++;
+            colCounter = 0;
+        }
+
+        return arr;
     }
 
 
@@ -60,6 +106,9 @@ public class Aufgabe4 {
         }
 
         int[][] imgArray = convertImg2Array(img);
+        for (int i = 0; i < imgArray.length; i++) {
+            System.out.println(Arrays.toString(imgArray[i]));
+        }
 
         //blacken the "g"
         int[][] resultImg = blackenSimilarRegions(imgArray, 148, 158, 321, 328, 1e5);
