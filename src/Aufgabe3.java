@@ -4,13 +4,48 @@
 public class Aufgabe3 {
 
     private static double[][] genCircleFilter(int n, double radius) {
-        // TODO: Implementieren Sie hier Ihre Lösung für die Methode
-        return null; //Zeile kann geändert oder entfernt werden.
+        if (n % 2 == 0 || n < 1) {
+            return null;
+        }
+        double[][] arr = new double[n][n];
+        int center = n / 2;
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = 0; j < arr[i].length; j++) {
+                double distance = Math.sqrt(Math.pow(j - center, 2) + Math.pow(i - center, 2));
+                if (distance < radius) {
+                    arr[i][j] = 1.00;
+                } else {
+                    arr[i][j] = 0.00;
+                }
+            }
+        }
+        return arr;
     }
 
     private static double[][] applyFilter(double[][] workArray, double[][] filterArray) {
-        // TODO: Implementieren Sie hier Ihre Lösung für die Methode
-        return null; //Zeile kann geändert oder entfernt werden.
+        double[][] arr = new double[workArray.length][workArray[0].length];
+        int center = filterArray.length / 2;
+        int rows = workArray.length;
+        int cols = workArray[0].length;
+        int rowCounter = 0;
+        int colCounter = 0;
+        double sum;
+
+        while (rowCounter + filterArray.length <= rows) {
+            while (colCounter + filterArray.length <= cols) {
+                sum = 0;
+                for (int i = 0; i < filterArray.length; i++) {
+                    for (int j = 0; j < filterArray.length; j++) {
+                        sum += workArray[rowCounter + i][colCounter + j] * filterArray[i][j];
+                    }
+                }
+                arr[center + rowCounter][center + colCounter] = sum;
+                colCounter++;
+            }
+            rowCounter++;
+            colCounter = 0;
+        }
+        return arr;
     }
 
     private static void print(double[][] workArray) {
@@ -61,8 +96,11 @@ public class Aufgabe3 {
         print(myResultArray);
 
         double[][] myArray4 = {{0, 0, 0, 0, 0}, {0, 0, 0, 0, 0}, {0, 1, 2, 3, 0}, {0, 0, 0, 0, 0}, {0, 0, 0, 0, 0}};
+        double[][] myFilter4 = {{0.00, 0.00, 0.00}, {0.00, 0.00, 0.00}, {0.00, 0.50, 0.00}};
         System.out.println("Output -> myArray4:");
         print(myArray4);
-        //TODO: Erstellen Sie den Filter aus dem Aufgabenblatt, wenden Sie ihn auf myArray4 an und geben Sie das Ergebnis mittels print() aus
+        myResultArray = applyFilter(myArray4, myFilter4);
+        System.out.println("Output -> myFilter4 applied to myArray4:");
+        print(myResultArray);
     }
 }

@@ -7,7 +7,24 @@ import java.util.Arrays;
 public class Aufgabe2 {
 
     private static void reformatArray(int[][] workArray) {
-        // TODO: Implementieren Sie hier Ihre Lösung für die Methode
+        if (workArray.length > 1) {
+
+            int maxNum = Integer.MIN_VALUE;
+            for (int i = 0; i < workArray.length; i++) {
+                if (i != 0) {
+                    int[] temp = new int[workArray[i].length + 1];
+                    System.arraycopy(workArray[i], 0, temp, 0, workArray[i].length);
+                    temp[temp.length - 1] = maxNum;
+                    workArray[i] = temp;
+                }
+
+                for (int j = 0; j < workArray[i].length; j++) {
+                    if (workArray[i][j] > maxNum) {
+                        maxNum = workArray[i][j];
+                    }
+                }
+            }
+        }
     }
 
     //Vorgegebene Methode - BITTE NICHT VERÄNDERN!
