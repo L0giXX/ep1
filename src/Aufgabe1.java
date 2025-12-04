@@ -25,7 +25,6 @@ public class Aufgabe1 {
 
         if (len2 < minLen) {
             minIndex = 2;
-            minLen = len2;
         }
 
         int maxIndex = 0;
@@ -38,7 +37,6 @@ public class Aufgabe1 {
 
         if (len2 > maxLen) {
             maxIndex = 2;
-            maxLen = len2;
         }
 
         int[] shortest = workArray[minIndex];

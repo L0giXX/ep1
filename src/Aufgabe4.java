@@ -59,6 +59,7 @@ public class Aufgabe4 {
             }
         }
 
+        // Template
         int[][] template = new int[templateH][templateW];
         for (int i = 0; i < templateH; i++) {
             for (int j = 0; j < templateW; j++) {
@@ -69,7 +70,6 @@ public class Aufgabe4 {
         while (rowCounter + templateH <= rows) {
             while (colCounter + templateW <= cols) {
                 sum = 0;
-
                 for (int i = 0; i < templateH; i++) {
                     for (int j = 0; j < templateW; j++) {
                         sum += Math.pow(imgArray[rowCounter + i][colCounter + j] - template[i][j], 2);
@@ -79,11 +79,10 @@ public class Aufgabe4 {
                 if (sum < threshold) {
                     for (int i = 0; i < templateH; i++) {
                         for (int j = 0; j < templateW; j++) {
-                            arr[rowCounter + i][colCounter + j] = 0;
+                            arr[rowCounter + i][colCounter + j] = 0; // 0 = schwarz
                         }
                     }
                 }
-
                 colCounter++;
             }
             rowCounter++;

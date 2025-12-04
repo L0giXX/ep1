@@ -8,7 +8,6 @@ public class Aufgabe2 {
 
     private static void reformatArray(int[][] workArray) {
         if (workArray.length > 1) {
-
             int maxNum = Integer.MIN_VALUE;
             for (int i = 0; i < workArray.length; i++) {
                 if (i != 0) {
