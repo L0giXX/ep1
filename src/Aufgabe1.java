@@ -238,19 +238,15 @@ public class Aufgabe1 {
 
     private static void simulateMovements(Piece piece, int rank, int file, int[][] board) {
         // TODO: Implementieren Sie hier Ihre Lösung für die Methode
+        int rowDistance, colDistance;
         switch (piece) {
             case KING:
-                for (int i = 0; i < board.length; i++) {
-                    for (int j = 0; j < board.length; j++) {
-                        if (i == rank) {
-                            if (j == file - 1 || j == file + 1) {
-                                reachPosition(i, j, board);
-                            }
-                        }
-                        if (i == rank - 1 || i == rank + 1) {
-                            if (j == file - 1 || j == file || j == file + 1) {
-                                reachPosition(i, j, board);
-                            }
+                for (int row = 0; row < board.length; row++) {
+                    for (int col = 0; col < board.length; col++) {
+                        rowDistance = Math.abs(row - rank);
+                        colDistance = Math.abs(col - file);
+                        if (rowDistance == 1 || colDistance == 1) {
+                            reachPosition(row, col, board);
                         }
                     }
                 }
@@ -263,7 +259,6 @@ public class Aufgabe1 {
                 verticalAndHorizontal(rank, file, board);
                 break;
             case KNIGHT:
-                int rowDistance, colDistance;
                 for (int row = 0; row < board.length; row++) {
                     for (int col = 0; col < board.length; col++) {
                         rowDistance = Math.abs(row - rank);
