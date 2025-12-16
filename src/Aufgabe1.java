@@ -242,8 +242,8 @@ public class Aufgabe1 {
         switch (piece) {
             case KING:
                 for (int row = 0; row < board.length; row++) {
+                    rowDistance = Math.abs(row - rank);
                     for (int col = 0; col < board.length; col++) {
-                        rowDistance = Math.abs(row - rank);
                         colDistance = Math.abs(col - file);
                         if (rowDistance == 1 || colDistance == 1) {
                             reachPosition(row, col, board);
@@ -260,8 +260,8 @@ public class Aufgabe1 {
                 break;
             case KNIGHT:
                 for (int row = 0; row < board.length; row++) {
+                    rowDistance = Math.abs(row - rank);
                     for (int col = 0; col < board.length; col++) {
-                        rowDistance = Math.abs(row - rank);
                         colDistance = Math.abs(col - file);
                         if (rowDistance == 1 && colDistance == 2) {
                             reachPosition(row, col, board);
