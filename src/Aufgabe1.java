@@ -398,7 +398,7 @@ public class Aufgabe1 {
 
     private static boolean isPlacement(int rank, int file, int[][] board) {
         // TODO: Implementieren Sie hier Ihre Lösung für die Methode
-        return false;
+        return board[rank][file] == -1;
     }
 
     // returns the piece currently placed at the specified coordinates
@@ -419,11 +419,21 @@ public class Aufgabe1 {
 
     private static boolean isAttemptComplete(int[][] attempt) {
         // TODO: Implementieren Sie hier Ihre Lösung für die Methode
-        return false;
+        for (int i = 1; i < attempt.length; i++) {
+            if (Arrays.equals(attempt[i], new int[]{-1, -1})) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static boolean isAttemptCorrect(int[][] attempt, int[][] placements) {
         // TODO: Implementieren Sie hier Ihre Lösung für die Methode
-        return false;
+        for (int i = 0; i < attempt.length; i++) {
+            if (!Arrays.equals(attempt[i], placements[i])) {
+                return false;
+            }
+        }
+        return true;
     }
 }
