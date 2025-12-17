@@ -62,7 +62,7 @@ public class Aufgabe1 {
         // 1: knight, 2: bishop, 3: rook, 4: queen, 5: king
         // in other words: must adhere to the order of the Piece enum!
         // inner arrays represent rank(=row), file(=column) in this order. rank, column [-1, -1] means "not placed"
-        int[][] placements = generatePlacement(board, hints, new Random(5)); // the placement the player has to find
+        int[][] placements = generatePlacement(board, hints, new Random()); // the placement the player has to find
         int[][] attempt = new int[6][2]; // the current placement the player set
         for (int i = 0; i < attempt.length; i++) {
             attempt[i] = new int[]{-1, -1};
@@ -245,7 +245,7 @@ public class Aufgabe1 {
                     rowDistance = Math.abs(row - rank);
                     for (int col = 0; col < board.length; col++) {
                         colDistance = Math.abs(col - file);
-                        if (rowDistance == 1 || colDistance == 1) {
+                        if ((rowDistance == 1 && colDistance <= 1) || (rowDistance == 0 && colDistance == 1)) {
                             reachPosition(row, col, board);
                         }
                     }
