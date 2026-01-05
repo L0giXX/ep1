@@ -256,7 +256,7 @@ public class Aufgabe1 {
                 diagonal(rank, file, board);
                 break;
             case ROOK:
-                verticalAndHorizontal(rank, file, board);
+                verticalAndHorizontal(rank,file,board);
                 break;
             case KNIGHT:
                 for (int row = 0; row < board.length; row++) {
@@ -278,37 +278,26 @@ public class Aufgabe1 {
     }
 
     private static void verticalAndHorizontal(int rank, int file, int[][] board) {
-        // Vertikal
-        for (int col = 0; col < board.length; col++) {
-            if (col != file) {
-                reachPosition(rank, col, board);
-            }
-        }
-        // Horizontal
-        for (int row = 0; row < board.length; row++) {
-            if (row != rank) {
-                reachPosition(row, file, board);
-            }
+        for (int i = 1; i < board.length; i++) {
+            reachPosition(rank+i, file, board);
+            reachPosition(rank-i, file, board);
+            reachPosition(rank, file+i, board);
+            reachPosition(rank, file-i, board);
         }
     }
 
     private static void diagonal(int rank, int file, int[][] board) {
-        int rowDistance;
-        int colDistance;
-        for (int row = 0; row < board.length; row++) {
-            rowDistance = Math.abs(row - rank);
-            for (int col = 0; col < board.length; col++) {
-                colDistance = Math.abs(col - file);
-                if (rowDistance == colDistance && rowDistance != 0) {
-                    reachPosition(row, col, board);
-                }
-            }
+        for(int i = 1; i < board.length; i++) {
+            reachPosition(rank+i, file+i, board);
+            reachPosition(rank+i, file-i, board);
+            reachPosition(rank-i, file+i,board);
+            reachPosition(rank-i, file-i, board);
         }
     }
 
     private static void reachPosition(int rank, int file, int[][] board) {
         // TODO: Implementieren Sie hier Ihre Lösung für die Methode
-        if (rank > 7 || rank < 0 || file > 7 || file < 0) {
+        if (rank >= board.length || rank < 0 || file >= board.length || file < 0) {
             return;
         }
         if (board[rank][file] != -1) {
